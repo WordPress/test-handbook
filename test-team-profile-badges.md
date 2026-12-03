@@ -22,6 +22,7 @@ If you have served as a Test Team Rep or have provided consistent substantial co
 - Leading or organizing major testing initiatives.
 - Testing dozens of tickets over a sustained period.
 - Becoming a [Test Team Representative](https://make.wordpress.org/test/handbook/team-reps/).
+- Serving as a Test Lead or Co-Test Lead in the [release squad](https://make.wordpress.org/test/handbook/release-squad/) of a major WordPress release. The badge is awarded after the release ships.
 
 From 2026 onwards, Test Team Badges will be awarded temporarily as long as the individual keeps actively participating in the Test Team activities. If an individual becomes inactive for a period of three months or more, the badge may be removed until they resume active contributions. Members that have been active for a good period of time (e.g., two years or more) may be eligible for a emeritus badge upon review by the current Test Team members.
 
