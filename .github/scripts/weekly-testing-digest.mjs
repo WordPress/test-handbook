@@ -140,7 +140,7 @@ async function callTracTool( name, args ) {
  *
  * @returns {Promise<Array<{milestone: string, count: number}>>}
  *          Only versioned milestones (X.Y or X.Y.Z), oldest version first.
- * @throws {Error} If a request fails.
+ * @throws {Error} If a request fails or fewer tickets were read than reported.
  */
 async function fetchTracMilestones() {
 	const tickets = new Map();
@@ -164,8 +164,8 @@ async function fetchTracMilestones() {
 	}
 
 	if ( tickets.size !== totalFound ) {
-		console.error(
-			`::warning::Trac reported ${ totalFound } ticket(s) but ${ tickets.size } were read.`
+		throw new Error(
+			`Trac reported ${ totalFound } ticket(s) but ${ tickets.size } were read.`
 		);
 	}
 
@@ -246,11 +246,17 @@ async function main() {
 
 	// Slack Workflow webhook variables only accept primitives, so flatten
 	// the per-milestone breakdown into a string (e.g. "7.0: 2 • 7.1: 8").
-	const tracMilestonesSummary = tracMilestones
-		? tracMilestones
-				.map( ( m ) => `${ m.milestone }: ${ m.count }` )
-				.join( ' • ' )
-		: 'Trac data unavailable this week';
+	let tracMilestonesSummary;
+	if ( ! tracMilestones ) {
+		tracMilestonesSummary = 'Trac data unavailable this week';
+	} else if ( tracMilestones.length === 0 ) {
+		// Don't leave a blank in the message when no ticket is in a versioned milestone.
+		tracMilestonesSummary = 'No needs-testing tickets in a versioned milestone this week';
+	} else {
+		tracMilestonesSummary = tracMilestones
+			.map( ( m ) => `${ m.milestone }: ${ m.count }` )
+			.join( ' • ' );
+	}
 
 	const payload = {
 		gutenberg_issue_count: String( issueCount ),
