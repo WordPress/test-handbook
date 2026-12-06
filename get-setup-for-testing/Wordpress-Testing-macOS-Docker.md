@@ -1,4 +1,4 @@
-#  Running tests and reports (Docker & macOS)
+#  Wordpress Testing on macOS with Docker
 
 Execute PHPUnit in the PHP container and retain machine-readable, human-readable, and terminal-log evidence.
 
@@ -27,9 +27,9 @@ docker compose exec php vendor/bin/phpunit \
   2>&1 | tee ./reports/phpunit-execution.log
 ```
 
-- `--log-junit` writes a machine-readable JUnit XML report.
-- `--testdox-html` generates an HTML summary with test names.
-- `2>&1` combines standard error with standard output.
+- `--log-junit` writes a machine-readable JUnit XML report;
+- `--testdox-html` generates an HTML summary with test names;
+- `2>&1` combines standard error with standard output;
 - `tee` displays the combined output in the terminal while saving it to the log file.
 
 `set -o pipefail` is important: without it, the shell may return the exit status of `tee` rather than the PHPUnit process. With it enabled, a PHPUnit failure remains visible in the command's exit status.
@@ -56,12 +56,12 @@ The number of tests, assertions, failures, and errors are different measures. A 
 
 ### Failure investigation procedure
 
-1. Identify the failing or errored test and the affected source file.
-2. Read the complete message and stack trace in the terminal log or JUnit XML.
-3. Reproduce the case in isolation using PHPUnit's `--filter` option.
-4. Check environmental conditions: PHP and PHPUnit versions, extensions, configuration, database, and environment variables.
-5. Compare expected and actual results and identify the cause.
-6. Apply a focused correction and rerun the isolated test.
+1. Identify the failing or errored test and the affected source file;
+2. Read the complete message and stack trace in the terminal log or JUnit XML;
+3. Reproduce the case in isolation using PHPUnit's `--filter` option;
+4. Check environmental conditions: PHP and PHPUnit versions, extensions, configuration, database, and environment variables;
+5. Compare expected and actual results and identify the cause;
+6. Apply a focused correction and rerun the isolated test;
 7. Run a broader relevant suite to check for regressions.
 
 **Execution record.** Record the date, Git commit, PHP version, PHPUnit version, configuration, exact command, exit status, report files, and any defects. For meaningful comparisons, use the same test scope and comparable environments.
@@ -71,33 +71,33 @@ The number of tests, assertions, failures, and errors are different measures. A 
 
 ### Before a test session
 
-- The branch and commit are identified.
-- Local changes are protected.
-- Required containers are running.
-- The test database is available and separate from production.
-- PHP and PHPUnit versions are known.
-- PHPUnit points to the correct bootstrap and database.
+- The branch and commit are identified;
+- Local changes are protected;
+- Required containers are running;
+- The test database is available and separate from production;
+- PHP and PHPUnit versions are known;
+- PHPUnit points to the correct bootstrap and database;
 - Required PHP extensions are loaded.
 
 ### After a test session
 
-- The execution summary has been recorded.
-- The JUnit report has been retained.
-- Failures have been reproduced individually where possible.
-- Warnings, errors, and skipped tests have been assessed.
-- Corrections have been retested.
+- The execution summary has been recorded;
+- The JUnit report has been retained;
+- Failures have been reproduced individually where possible;
+- Warnings, errors, and skipped tests have been assessed;
+- Corrections have been retested;
 - A regression suite appropriate to the change has been run.
 
 ### Documenting a baseline
 
 For each significant run, retain at least:
 
-- Date and time.
-- Repository, branch, and commit.
-- WordPress, PHP, database, and PHPUnit versions.
-- Configuration file used.
-- Command executed.
-- Number of tests, assertions, failures, errors, warnings, and skipped tests.
+- Date and time;
+- Repository, branch, and commit;
+- WordPress, PHP, database, and PHPUnit versions;
+- Configuration file used;
+- Command executed;
+- Number of tests, assertions, failures, errors, warnings, and skipped tests;
 - Report location and notes on anomalies.
 
 
@@ -114,16 +114,20 @@ Change to the project directory:
 cd ~/Wordpress/wordpress-develop
 ```
 
-  Operating system          macOS
-  Project                            WordPress Develop
-  Web server                     Nginx
-  PHP service                    Docker Compose service: `php`
-  Verified Nginx document root   `/var/www/src`
-  Local URL                      `http://localhost:8889`
-  Debugger                       Xdebug 3
-  IDE                                  Visual Studio Code
-  Xdebug port                  `9003`
-  PHPUnit executable     `vendor/bin/phpunit`
+### Environment configuration
+
+| Parameter | Value |
+|---|---|
+| Operating system | macOS |
+| Project | WordPress Develop |
+| Web server | Nginx |
+| PHP service | Docker Compose service: `php` |
+| Verified Nginx document root | `/var/www/src` |
+| Local URL | `http://localhost:8889` |
+| Debugger | Xdebug 3 |
+| IDE | Visual Studio Code |
+| Xdebug port | `9003` |
+| PHPUnit executable | `vendor/bin/phpunit` |
 
 The `/var/www/src` document root was verified in the Nginx configuration
 inside the container. The container paths used by PHPUnit and the test
@@ -262,10 +266,10 @@ lsof -nP -iTCP:9003 -sTCP:LISTEN
 
 ## Debug WordPress HTTP requests
 
-1.  Start the containers with `docker compose up -d`.
-2.  Open the project in VS Code.
-3.  Set a breakpoint in a PHP file under `src/`.
-4.  Start the `WordPress - Xdebug` configuration by pressing **F5**.
+1.  Start the containers with `docker compose up -d`;
+2.  Open the project in VS Code;
+3.  Set a breakpoint in a PHP file under `src/`;
+4.  Start the `WordPress - Xdebug` configuration by pressing **F5**;
 5.  Open the following URL in your browser:
 
 ``` text
@@ -292,14 +296,14 @@ docker compose exec \
 
 Procedure:
 
-1.  Open `tests/phpunit/tests/template.php` in VS Code.
+1.  Open `tests/phpunit/tests/template.php` in VS Code;
 2.  Set a breakpoint in
 	`test_wp_finalize_template_enhancement_output_buffer_with_errors_while_processing`,
-	or in the WordPress code called by that test.
-3.  Start the `PHPUnit - Xdebug` configuration by pressing **F5**.
-4.  Run the PHPUnit command above.
+	or in the WordPress code called by that test;
+3.  Start the `PHPUnit - Xdebug` configuration by pressing **F5**;
+4.  Run the PHPUnit command above;
 5.  When execution reaches the breakpoint, use the VS Code debugger to
-	inspect the execution.
+	inspect the execution;
 
 The direct `docker compose exec ... php vendor/bin/phpunit` command is
 the execution method covered by this guide. If you use
@@ -310,20 +314,19 @@ automatically passed into an already-running container.
 
 ## Troubleshooting
 
-----
-##  Check                               Command
+###  Check                               Command
 
-  Container status                    `docker compose ps`
+  Container status                 `docker compose ps`
 
-  PHP version                         `docker compose exec php php -v`
+  PHP version                        `docker compose exec php php -v`
 
-  Xdebug status                       `docker compose exec php php --ri xdebug`
+  Xdebug status                    `docker compose exec php php --ri xdebug`
 
-  Loaded INI files                    `docker compose exec php php --ini`
+  Loaded INI files                  `docker compose exec php php --ini`
 
-  Xdebug configuration                `docker compose exec php cat /usr/local/etc/php/conf.d/99-xdebug-debug.ini`
+  Xdebug configuration       `docker compose exec php cat /usr/local/etc/php/conf.d/99-xdebug-debug.ini`
 
-  Xdebug log                          `docker compose exec php tail -f /tmp/xdebug.log`
+  Xdebug log                        `docker compose exec php tail -f /tmp/xdebug.log`
 
   VS Code listener on macOS           `lsof -nP -iTCP:9003 -sTCP:LISTEN`
 
@@ -331,12 +334,12 @@ automatically passed into an already-running container.
 
 If VS Code does not stop at breakpoints, check the following in order:
 
-1.  Xdebug is loaded and `xdebug.mode` includes `debug`.
-2.  VS Code is listening on port `9003`.
-3.  `xdebug.client_host` is set to `host.docker.internal`.
+1.  Xdebug is loaded and `xdebug.mode` includes `debug`;
+2.  VS Code is listening on port `9003`;
+3.  `xdebug.client_host` is set to `host.docker.internal`;
 4.  The trigger is present (`XDEBUG_TRIGGER=1` for PHPUnit, or a
-	parameter/cookie for HTTP requests).
-5.  The `pathMappings` match the actual paths inside the container.
+	parameter/cookie for HTTP requests);
+5.  The `pathMappings` match the actual paths inside the container;
 6.  `/tmp/xdebug.log` does not report connection errors.
 
 ## Configuration persistence
@@ -344,8 +347,8 @@ If VS Code does not stop at breakpoints, check the following in order:
 The `99-xdebug-debug.ini` file created with `docker compose exec` is
 stored in the container filesystem:
 
--   It survives a simple `docker compose restart`.
--   It may be lost when the container is removed and recreated.
+-   It survives a simple `docker compose restart`;
+-   It may be lost when the container is removed and recreated;
 -   It is not tracked in the Git repository.
 
 To make the configuration persistent, add it to the PHP image build
