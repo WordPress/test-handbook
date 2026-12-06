@@ -95,6 +95,10 @@ Depending on the ticket or feature under test, you may need additional tools to 
 - **[Email Testing](https://make.wordpress.org/test/handbook/get-setup-for-testing/email-testing/)** – Learn how to capture and inspect transactional emails (such as user registration or password reset emails) using the Email Logger plugin or Mailpit.
 - **[Database Inspection](https://make.wordpress.org/test/handbook/get-setup-for-testing/database-inspection/)** – Learn how to add phpMyAdmin to your local Docker development environment when test cases require directly checking or modifying database records.
 
+## Additional Resources
+
+- [WordPress Testing on macOS and Docker](Wordpress-Testing-macOS-Docker.md) – Step-by-step instructions for running PHPUnit tests in Docker and debugging WordPress code and tests with Xdebug 3 and Visual Studio Code.
+
 ## Calls for Testing
 
 The WordPress Test Team regularly publishes **Calls for Testing** — focused tasks that guide testers through specific features or bug fixes. These posts include step-by-step instructions and are a great starting point for new contributors.
