@@ -246,14 +246,16 @@ async function main() {
 
 	// Slack Workflow webhook variables only accept primitives, so flatten
 	// the per-milestone breakdown into a string (e.g. "7.0: 2 • 7.1: 8").
-	let tracMilestonesSummary = 'Trac data unavailable this week';
-	if ( tracMilestones && tracMilestones.length > 0 ) {
+	let tracMilestonesSummary;
+	if ( ! tracMilestones ) {
+		tracMilestonesSummary = 'Trac data unavailable this week';
+	} else if ( tracMilestones.length === 0 ) {
+		// Don't leave a blank in the message when no ticket is in a versioned milestone.
+		tracMilestonesSummary = 'No needs-testing tickets in a versioned milestone this week';
+	} else {
 		tracMilestonesSummary = tracMilestones
 			.map( ( m ) => `${ m.milestone }: ${ m.count }` )
 			.join( ' • ' );
-	} else if ( tracMilestones ) {
-		// Don't leave a blank in the message when no ticket is in a versioned milestone.
-		tracMilestonesSummary = 'No needs-testing tickets in a versioned milestone this week';
 	}
 
 	const payload = {
