@@ -97,7 +97,7 @@ Depending on the ticket or feature under test, you may need additional tools to 
 
 ## Additional Resources
 
-- [WordPress Testing on macOS and Docker](Wordpress-Testing-macOS-Docker.md) – Step-by-step instructions for running PHPUnit tests in Docker and debugging WordPress code and tests with Xdebug 3 and Visual Studio Code.
+- [WordPress Testing on macOS and Docker](WordPress-Testing-macOS-Docker.md) – Step-by-step instructions for running PHPUnit tests in Docker and debugging WordPress code and tests with Xdebug 3 and Visual Studio Code.
 
 ## Calls for Testing
 
