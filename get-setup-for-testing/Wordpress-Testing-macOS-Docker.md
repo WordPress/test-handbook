@@ -1,4 +1,4 @@
-#  Wordpress Testing on macOS with Docker
+#  WordPress Testing on macOS with Docker
 
 Execute PHPUnit in the PHP container and retain machine-readable, human-readable, and terminal-log evidence.
 
@@ -314,23 +314,16 @@ automatically passed into an already-running container.
 
 ## Troubleshooting
 
-###  Check                               Command
-
-  Container status                 `docker compose ps`
-
-  PHP version                        `docker compose exec php php -v`
-
-  Xdebug status                    `docker compose exec php php --ri xdebug`
-
-  Loaded INI files                  `docker compose exec php php --ini`
-
-  Xdebug configuration       `docker compose exec php cat /usr/local/etc/php/conf.d/99-xdebug-debug.ini`
-
-  Xdebug log                        `docker compose exec php tail -f /tmp/xdebug.log`
-
-  VS Code listener on macOS           `lsof -nP -iTCP:9003 -sTCP:LISTEN`
-
-  Restart PHP  `docker compose restart php`
+| Check | Command |
+|---|---|
+| Container status | `docker compose ps` |
+| PHP version | `docker compose exec php php -v` |
+| Xdebug status | `docker compose exec php php --ri xdebug` |
+| Loaded INI files | `docker compose exec php php --ini` |
+| Xdebug configuration | `docker compose exec php cat /usr/local/etc/php/conf.d/99-xdebug-debug.ini` |
+| Xdebug log | `docker compose exec php tail -f /tmp/xdebug.log` |
+| VS Code listener on macOS | `lsof -nP -iTCP:9003 -sTCP:LISTEN` |
+| Restart PHP | `docker compose restart php` |
 
 If VS Code does not stop at breakpoints, check the following in order:
 
