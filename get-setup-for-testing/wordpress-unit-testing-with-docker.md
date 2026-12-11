@@ -1,4 +1,4 @@
-#  WordPress Testing on macOS with Docker
+#  WordPress Unit Testing with Docker
 
 Execute PHPUnit in the PHP container and retain machine-readable, human-readable, and terminal-log evidence.
 
@@ -303,7 +303,7 @@ Procedure:
 3.  Start the `PHPUnit - Xdebug` configuration by pressing **F5**;
 4.  Run the PHPUnit command above;
 5.  When execution reaches the breakpoint, use the VS Code debugger to
-	inspect the execution;
+	inspect the execution.
 
 The direct `docker compose exec ... php vendor/bin/phpunit` command is
 the execution method covered by this guide. If you use
