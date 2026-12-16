@@ -73,7 +73,7 @@ add_filter( 'wp_mail_from', function( $email ) {
 
 ## Other Tools for Mail Testing
 
-- For testing emails with [WordPress Studio](https://developer.wordpress.com/studio/) you can use [WP Mail](https://github.com/jonathanbossenger/wp-mail) by [@jonathanbossenger](https://github.com/jonathanbossenger), a desktop application for logging and viewing emails sent from WordPress Studio local sites.
+- For testing emails with [WordPress Studio](https://wordpress.studio/) you can use [WP Mail](https://github.com/jonathanbossenger/wp-mail) by [@jonathanbossenger](https://github.com/jonathanbossenger), a desktop application for logging and viewing emails sent from WordPress Studio local sites.
 
 ## Conclusion
 
