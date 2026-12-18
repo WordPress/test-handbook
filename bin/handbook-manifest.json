@@ -1,10 +1,10 @@
 {
     "index": {
-		"title": "Test Team Handbook",
-		"slug": "handbook",
-		"markdown_source": "https:\/\/github.com\/WordPress\/test-handbook\/blob\/trunk\/index.md",
-		"parent": null,
-		"order": -1
+        "title": "Test Team Handbook",
+        "slug": "handbook",
+        "markdown_source": "https:\/\/github.com\/WordPress\/test-handbook\/blob\/trunk\/index.md",
+        "parent": null,
+        "order": -1
     },
     "team-reps": {
         "title": "Test Team Reps",
@@ -89,7 +89,21 @@
         "markdown_source": "https:\/\/github.com\/WordPress\/test-handbook\/blob\/trunk\/get-setup-for-testing\/database-inspection.md",
         "parent": "get-setup-for-testing",
         "order": 40
-    },    
+    },
+    "get-setup-for-testing/wordpress-unit-testing-with-docker": {
+        "title": "WordPress Unit Testing with Docker",
+        "slug": "wordpress-unit-testing-with-docker",
+        "markdown_source": "https://github.com/WordPress/test-handbook/blob/trunk/get-setup-for-testing/wordpress-unit-testing-with-docker.md",
+        "parent": "get-setup-for-testing",
+        "order": 6
+    },
+    "get-setup-for-testing/wordpress-debug-php-unit-visual-studio": {
+        "title": "WordPress Debugging with PHPUnit and Visual Studio Code",
+        "slug": "wordpress-debug-php-unit-visual-studio",
+        "markdown_source": "https://github.com/WordPress/test-handbook/blob/trunk/get-setup-for-testing/wordpress-debug-php-unit-visual-studio.md",
+        "parent": "get-setup-for-testing",
+        "order": 7
+    },
     "test-reports": {
         "title": "Test Reports",
         "slug": "test-reports",
