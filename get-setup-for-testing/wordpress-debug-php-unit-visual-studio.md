@@ -1,6 +1,6 @@
 # Xdebug 3 & VS Code PHPUnit Configuration
 
-Configuring PHP debugging for WordPress Develop in Docker on macOS using Xdebug 3 and Visual Studio Code.
+Configuring PHP debugging for WordPress Develop in Docker using Xdebug 3 and Visual Studio Code.
 
 ## Reference environment
 
@@ -14,7 +14,6 @@ cd ~/Wordpress/wordpress-develop
 
 | Parameter | Value |
 |---|---|
-| Operating system | macOS |
 | Project | WordPress Develop |
 | Web server | Nginx |
 | PHP service | Docker Compose service: `php` |
@@ -154,7 +153,7 @@ In VS Code, open **Run and Debug**, select the required configuration
 and press **F5**. VS Code will listen for Xdebug connections on TCP port
 `9003`.
 
-Check on macOS that the port is listening:
+Check that the port is listening:
 
 ``` bash
 lsof -nP -iTCP:9003 -sTCP:LISTEN
@@ -205,7 +204,7 @@ The direct `docker compose exec ... php vendor/bin/phpunit` command is
 the execution method covered by this guide. If you use
 `npm run test:php`, inspect `package.json` to determine how the script
 starts PHPUnit and whether the Xdebug variables are forwarded to the PHP
-process inside the container. Environment variables set on macOS are not
+process inside the container. Environment variables set are not
 automatically passed into an already-running container.
 
 ## Troubleshooting
@@ -218,7 +217,7 @@ automatically passed into an already-running container.
 | Loaded INI files | `docker compose exec php php --ini` |
 | Xdebug configuration | `docker compose exec php cat /usr/local/etc/php/conf.d/99-xdebug-debug.ini` |
 | Xdebug log | `docker compose exec php tail -f /tmp/xdebug.log` |
-| VS Code listener on macOS | `lsof -nP -iTCP:9003 -sTCP:LISTEN` |
+| VS Code listener  | `lsof -nP -iTCP:9003 -sTCP:LISTEN` |
 | Restart PHP | `docker compose restart php` |
 
 If VS Code does not stop at breakpoints, check the following in order:
